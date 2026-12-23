@@ -27,14 +27,34 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Abhay Jain — Senior Director, Power & Analog at Renesas',
     description: 'Abhay Jain leads Renesas Electronics’ Power & Analog business in India.',
-    images: ['/Abhay_Jain_profile_pic.jpg'],
   },
+};
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Abhay Jain',
+  jobTitle: 'Senior Director, Power & Analog Business Division',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Renesas Electronics',
+    url: 'https://www.renesas.com/',
+  },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Stanford University' },
+    { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Kanpur' },
+  ],
+  sameAs: ['https://www.linkedin.com/in/abhay-jain-10/'],
+  url: 'https://abhayjain.net',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={ibmPlexSans.variable} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+        {children}
+      </body>
     </html>
   );
 }

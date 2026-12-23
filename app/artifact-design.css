@@ -10,6 +10,33 @@
   background: var(--paper);
   color: var(--navy);
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+.portfolio-shell main > section,
+.portfolio-shell main > .contact-page {
+  animation: portfolio-section-in 620ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.portfolio-shell main > section:nth-child(2) { animation-delay: 70ms; }
+.portfolio-shell main > section:nth-child(3) { animation-delay: 130ms; }
+.portfolio-shell main > section:nth-child(4) { animation-delay: 190ms; }
+@keyframes portfolio-section-in {
+  from { opacity: .01; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports (animation-timeline: view()) {
+  .portfolio-shell main > section,
+  .portfolio-shell main > .contact-page {
+    animation: portfolio-section-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 18%;
+  }
+  @keyframes portfolio-section-reveal {
+    from { opacity: .2; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 .portfolio-shell .site-header {
   max-width: 1120px;
   margin: 0 auto;
@@ -85,5 +112,6 @@
   .portfolio-shell .work-item { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .portfolio-shell *, .portfolio-shell *::before, .portfolio-shell *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
