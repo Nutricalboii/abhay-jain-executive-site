@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   experimental: {
     agentUpgrade: 'security',
   },
@@ -13,7 +14,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/ideas-frameworks',
-        destination: '/#work',
+        destination: '/work',
         permanent: true,
       },
     ];

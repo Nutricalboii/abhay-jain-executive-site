@@ -22,21 +22,24 @@ The design prioritizes:
 
 ## Pages
 
-- `/` — current Renesas role, focus, selected experience, selected work, and a single contact CTA
-- `/about-me` — concise biography, experience timeline, education, five recognitions, and five curated publications/patent records
+- `/` — current Renesas role, positioning, portrait, and direct links into the profile
+- `/focus` — current business priorities in India
+- `/experience` — dated executive, consulting, engineering, and Stanford-era roles
+- `/work` — selected research, technical papers, and patents
+- `/about-me` — biography, education, and recognition
+- `/contact-me` — LinkedIn contact and the IIT Kanpur photo with Dr. A.P.J. Abdul Kalam
 - `/about` — permanent redirect to `/about-me`
-- `/contact-me` — LinkedIn contact page; no nonfunctional form
 
-The former `/ideas-frameworks` URL permanently redirects to selected work. The source page had no verifiable article archive; the portfolio does not create one.
+The former `/ideas-frameworks` URL permanently redirects to `/work`. The source page had no verifiable article archive; the portfolio does not create one.
 
 ## Visual system
 
-- Warm paper background: `#F3F0E8`
-- Ink: `#14181C`
-- Copper accent: `#B4532A`
-- Serif display typography paired with a clean sans-serif body face
-- Hairline rules and editorial grid instead of card-heavy UI
-- Portrait-led hero with a restrained editorial frame
+- Cool porcelain background: `#F4F6F8`
+- Deep navy: `#172435`
+- Signal amber accent: `#A45F12`, with `#E9B44C` reserved for accents on navy
+- IBM Plex Sans across headings and body copy
+- Clear page hierarchy, ruled lists, and company or university marks where they add proof
+- Portrait-led hero with a restrained technical frame
 - No decorative looping motion; interactions are limited to subtle hover/focus states
 
 Avoid adding gradients, glassmorphism, particles, 3D scenes, cursor effects, loud parallax, or decorative animation that does not clarify the work.
@@ -65,13 +68,17 @@ The project uses the standard Next.js App Router and Vercel's native Next.js bui
 
 ```text
 app/
-  page.tsx             Home page and homepage content
-  about/page.tsx       About page and selected biography
-  about-me/page.tsx    Source-compatible About route
-  contact-me/          Source-compatible Contact route
-  source-data.ts       Verified source copy, links, images, roles, education, and publications
-  globals.css          Design tokens, layout, responsive styles, and motion
-  layout.tsx           Metadata and font setup
+  page.tsx                  Landing page
+  focus/page.tsx            Current operating focus
+  experience/page.tsx       Career timeline
+  work/page.tsx             Selected work
+  about/page.tsx            Biography, education, recognition
+  about-me/page.tsx         Canonical About route
+  contact-me/page.tsx       Contact and Kalam photo
+  components/site-chrome.tsx Shared navigation and footer
+  source-data.ts            Verified copy, roles, education, and work links
+  globals.css               Tokens, layout, responsive styles, and motion
+  layout.tsx                Metadata and font setup
 public/
   Abhay_Jain_profile_pic.jpg    Profile portrait used by the site
   abhay-kalam-clean.webp        Responsive, compressed conversation photo
