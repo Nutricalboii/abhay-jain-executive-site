@@ -1,0 +1,9 @@
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Serve the exported portfolio files directly. The existing WordPress files
+# remain on disk as a recoverable backup but are no longer the default site.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
