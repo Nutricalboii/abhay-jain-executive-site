@@ -61,7 +61,7 @@ export default function Home() {
             {focusAreas.map((area) => (
               <article className="home-focus-item" key={area.title}>
                 <h3>{area.title}</h3>
-                <p>{area.detail}</p>
+                <p>{area.summary}</p>
               </article>
             ))}
           </div>
@@ -96,36 +96,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="roles" className="section home-roles">
-        <div className="wrap">
-          <div className="home-roles-grid">
-            <h2>Roles and affiliations</h2>
-            <p>Renesas Electronics · McKinsey &amp; Company · Mitsubishi Heavy Industries · Stanford University · IIT Kanpur</p>
-          </div>
-        </div>
-      </section>
-
       <section className="home-education section">
         <div className="wrap home-focus-grid">
           <div><h2>Education</h2><Link href="/about-me">Education and recognition</Link></div>
           <div>{education.map(item => <article className="home-focus-item home-school" key={item.school}><span className="home-logo"><Image src={item.logos[0].logo} alt="" width={90} height={48} /></span><div><h3>{item.school}</h3><p>{item.degree}</p></div></article>)}</div>
-        </div>
-      </section>
-
-      <section id="kalam-photo" className="home-kalam" aria-label="Abhay Jain with Dr. A.P.J. Abdul Kalam">
-        <div className="home-kalam-inner wrap">
-          <figure className="home-kalam-figure">
-            <Image
-              src="/abhay-kalam-clean.webp"
-              alt="Abhay Jain seated beside Dr. A.P.J. Abdul Kalam at an event."
-              width={1751}
-              height={898}
-              loading="eager"
-              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1168px) calc(100vw - 48px), 1120px"
-              className="home-kalam-image"
-            />
-            <figcaption>At IIT Kanpur: Abhay Jain with Dr. A.P.J. Abdul Kalam.</figcaption>
-          </figure>
         </div>
       </section>
 

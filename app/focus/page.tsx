@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SiteChrome } from '../components/site-chrome';
-import { focusAreas } from '../source-data';
+import { focusAreas, focusMarkets, focusProducts } from '../source-data';
 
 export const metadata: Metadata = {
   title: 'Focus — Abhay Jain',
@@ -23,6 +23,16 @@ export default function FocusPage() {
               <p>{area.detail}</p>
             </article>
           ))}
+          <div className="focus-scope-grid" aria-label="Products and markets">
+            <section className="focus-scope-card">
+              <h2>Products</h2>
+              <ul>{focusProducts.map((product) => <li key={product}>{product}</li>)}</ul>
+            </section>
+            <section className="focus-scope-card">
+              <h2>Markets</h2>
+              <ul>{focusMarkets.map((market) => <li key={market}>{market}</li>)}</ul>
+            </section>
+          </div>
         </div>
       </section>
     </SiteChrome>

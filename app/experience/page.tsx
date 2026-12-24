@@ -38,7 +38,11 @@ export default function ExperiencePage() {
                       <p className="career-role">{item.role}</p>
                     </div>
                   </div>
-                  <p className="career-detail">{item.detail}</p>
+                  {item.bullets?.length ? (
+                    <ul className="career-detail career-bullets">
+                      {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                    </ul>
+                  ) : <p className="career-detail">{item.detail}</p>}
                   {item.brands ? (
                     <ul className="brand-strip brand-strip-about" aria-label="Organizations during Stanford">
                       {item.brands.map((brand) => (

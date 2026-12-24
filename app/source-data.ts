@@ -5,6 +5,7 @@ export type WorkExperienceItem = {
   role: string;
   period: string;
   detail: string;
+  bullets?: string[];
   logo?: string;
   logoLink?: string;
   alt?: string;
@@ -18,6 +19,12 @@ export const workExperience: WorkExperienceItem[] = [
     role: 'Senior Director, Power & Analog Business Division',
     period: 'Current',
     detail: 'Leads Renesas’ India-for-India Power & Analog business, shaping localized products, market adoption, and ecosystem partnerships. Portfolio spans power management (PMICs, DC/DC, BMS, MOSFETs, and GaN), sensing, and mixed-signal products. Earlier roles included Chief of Staff to the Chief Sales & Marketing Officer and Chief Product Officer for Power. A strategy-execution program he led reported 15–20% higher operating efficiency.',
+    bullets: [
+      'Leads Renesas’ India-for-India Power & Analog business across localized products, market adoption, and ecosystem partnerships.',
+      'Portfolio spans PMICs, DC/DC, BMS, MOSFETs, GaN, sensing, and mixed-signal products.',
+      'Earlier roles included Chief of Staff to the Chief Sales & Marketing Officer and Chief Product Officer for Power.',
+      'A strategy-execution program he led reported 15–20% higher operating efficiency.',
+    ],
     logo: '/renesas-link-bl.gif.png',
     logoLink: 'https://www.renesas.com/',
     current: true,
@@ -27,6 +34,11 @@ export const workExperience: WorkExperienceItem[] = [
     role: 'Engagement Manager; earlier Associate and Senior Associate',
     period: 'By 2022',
     detail: 'Advised leaders on growth, operations, and post-merger integration across technology, energy, industrial, and consumer sectors. A consumer-electronics redesign engagement delivered about 10% top-line growth and 9% cost savings. Coordinated consumer research across 40 global teams, reaching more than 1 million views.',
+    bullets: [
+      'Advised leaders on growth, operations, and post-merger integration across technology, energy, industrial, and consumer sectors.',
+      'A consumer-electronics redesign engagement delivered about 10% top-line growth and 9% cost savings.',
+      'Coordinated consumer research across 40 global teams, reaching more than 1 million views.',
+    ],
     logo: '/mckinsey_logo.png',
     alt: 'McKinsey & Company',
   },
@@ -35,6 +47,11 @@ export const workExperience: WorkExperienceItem[] = [
     role: 'Sales & Marketing Executive; Compressor & Steam Turbine Engineer',
     period: 'Before 2017',
     detail: 'Held engineering roles in Hiroshima and sales and marketing in Tokyo. Led a team that prototyped an emergency shut-off device later covered by two patent publications. Engineering automation saved 450 hours a year, and a training program cut on-the-job ramp-up from 12 months to 3.',
+    bullets: [
+      'Held engineering roles in Hiroshima and sales and marketing in Tokyo.',
+      'Led a team that prototyped an emergency shut-off device later covered by two patent publications.',
+      'Engineering automation saved 450 hours a year, and a training program cut on-the-job ramp-up from 12 months to 3.',
+    ],
     logo: '/mitsubishi_logo.png',
     alt: 'Mitsubishi Heavy Industries',
   },
@@ -43,6 +60,7 @@ export const workExperience: WorkExperienceItem[] = [
     role: 'Energy, technology, and operations internships',
     period: '2017–19',
     detail: 'Four internships spanning renewable-energy strategy, data science, business development, and operations.',
+    bullets: ['Four internships spanning renewable-energy strategy, data science, business development, and operations.'],
     brands: [
       { name: 'NextEra Energy', logo: '/nextera_logo.png', alt: 'NextEra Energy logo', role: 'MBA intern · Renewable-energy strategy and wind-revenue analytics' },
       { name: 'AutoGrid', logo: '/autogrid_logo.png', alt: 'AutoGrid logo', role: 'Summer associate · Grid-services strategy and storage data science' },
@@ -136,17 +154,23 @@ export const publications = [
 export const focusAreas = [
   {
     title: 'Power & Analog in India',
+    summary: 'Power management, sensing, and mixed-signal products for Indian applications.',
     detail: 'Leading an India-for-India portfolio across power management (PMICs, DC/DC, BMS, MOSFETs, and GaN), analog sensing, and mixed-signal products.',
   },
   {
     title: 'Product strategy and localization',
+    summary: 'Product definition around Indian applications, operating conditions, and cost.',
     detail: 'Defining products around Indian applications, operating conditions, and cost structures with customers, engineering, sales, and product teams.',
   },
   {
     title: 'Market development and partnerships',
+    summary: 'Adoption and ecosystem partnerships across automotive, industrial, energy, consumer, and emerging technology.',
     detail: 'Building adoption and ecosystem partnerships across automotive, industrial, energy, consumer, and emerging-technology markets.',
   },
 ];
+
+export const focusProducts = ['PMICs', 'DC/DC', 'BMS', 'MOSFETs', 'GaN', 'Analog sensing', 'Mixed-signal products'];
+export const focusMarkets = ['Automotive', 'Industrial', 'Energy', 'Consumer', 'Emerging technology'];
 
 export const sourceCopy = {
   homeLead: 'I lead Renesas’ India-for-India Power & Analog business, with prior work in consulting, energy, and industrial engineering.',
