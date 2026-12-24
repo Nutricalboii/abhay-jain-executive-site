@@ -120,6 +120,7 @@ export default function Home() {
               alt="Abhay Jain seated beside Dr. A.P.J. Abdul Kalam at an event."
               width={1751}
               height={898}
+              loading="eager"
               sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1168px) calc(100vw - 48px), 1120px"
               className="home-kalam-image"
             />

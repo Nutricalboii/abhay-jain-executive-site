@@ -78,7 +78,8 @@ html {
 .portfolio-shell .home-focus-item p, .portfolio-shell .brief-entry p, .portfolio-shell .career-detail, .portfolio-shell .work-detail, .portfolio-shell .profile-page-intro p, .portfolio-shell .contact-page-copy p { color: #4b5868; }
 .portfolio-shell .home-kalam { background: var(--navy); padding: 72px 0 104px; }
 .portfolio-shell .home-kalam-figure { margin: 0; }
-.portfolio-shell .home-kalam-image { max-height: 560px; object-fit: cover; }
+.portfolio-shell .home-kalam-image { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; }
+.portfolio-shell .home-kalam figcaption { color: rgba(244, 246, 248, 0.82); }
 .portfolio-shell figcaption { color: #4b5868; margin-top: 12px; }
 .portfolio-shell .home-roles { background: #e9eef2; }
 .portfolio-shell .home-roles-grid { display: grid; grid-template-columns: 28% 1fr; gap: 80px; align-items: start; }
@@ -112,6 +113,12 @@ html {
   .portfolio-shell .work-item { grid-template-columns: 1fr; gap: 16px; }
   .portfolio-shell .home-roles-grid { grid-template-columns: 1fr; gap: 20px; }
   .portfolio-shell .home-contact-grid { display: grid; align-items: start; gap: 28px; }
+  .portfolio-shell .home-kalam { padding: 32px 0 48px; }
+  .portfolio-shell .home-kalam-image { max-height: none; aspect-ratio: 4 / 3; object-position: center; }
+  .portfolio-shell .home-kalam figcaption { margin-top: 12px; padding-inline: 16px; }
+}
+@media (max-width: 420px) {
+  .portfolio-shell .site-nav { gap: 0 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
