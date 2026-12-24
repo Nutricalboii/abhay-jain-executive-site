@@ -32,8 +32,11 @@ html {
   padding: 0 0;
   background: var(--paper);
   border-bottom: 1px solid #d9e0e6;
-  justify-content: flex-end;
+  justify-content: center;
 }
+.portfolio-shell .site-menu { width: 100%; }
+.portfolio-shell .site-menu-toggle { display: none; }
+.portfolio-shell .site-menu .site-nav { display: flex; max-width: none; justify-content: center; }
 .portfolio-shell .wordmark { color: var(--navy); }
 .portfolio-shell .wordmark-badge { border-color: var(--navy); color: var(--navy); }
 .portfolio-shell .site-nav { color: #4b5868; gap: 22px; }
@@ -109,8 +112,11 @@ html {
 .portfolio-shell .site-footer a:hover { color: var(--amber); }
 @media (max-width: 760px) {
   .portfolio-shell .site-header { width: calc(100% - 32px); height: auto; min-height: 76px; gap: 16px; align-items: flex-start; padding: 16px 0; }
-  .portfolio-shell .site-nav { gap: 12px; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
-  .portfolio-shell .site-nav a { min-height: 44px; font-size: .875rem; letter-spacing: 0; }
+  .portfolio-shell .site-menu-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid #172435; background: #fff; color: var(--navy); font-size: .9375rem; font-weight: 600; letter-spacing: .02em; cursor: pointer; }
+  .portfolio-shell .site-menu-toggle span { font-size: 1.25rem; font-weight: 400; line-height: 1; }
+  .portfolio-shell .site-menu .site-nav { display: none; }
+  .portfolio-shell .site-menu .site-nav.is-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; max-width: none; width: 100%; padding: 8px; border: 1px solid #d9e0e6; border-top: 0; background: #fff; }
+  .portfolio-shell .site-menu .site-nav.is-open a { min-height: 48px; justify-content: center; font-size: .9375rem; letter-spacing: 0; }
   .portfolio-shell .nav-cta { padding: 0 10px !important; }
   .portfolio-shell .hero-shell { padding: 24px 0; }
   .portfolio-shell .hero { width: min(100%, calc(100% - 32px)); min-height: 0; padding: 34px 0 36px; display: flex; flex-direction: column; gap: 30px; }

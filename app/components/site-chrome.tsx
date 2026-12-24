@@ -1,5 +1,8 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { useState } from 'react';
 
 const navigation = [
   { key: 'home', label: 'Home', href: '/' },
@@ -13,22 +16,30 @@ const navigation = [
 type SiteSection = (typeof navigation)[number]['key'];
 
 export function SiteChrome({ active, children }: { active: SiteSection; children: ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="portfolio-shell">
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
-        <nav className="site-nav" aria-label="Primary">
-          {navigation.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={`${item.key === 'contact' ? 'nav-cta' : ''}${active === item.key ? ' nav-active' : ''}`.trim()}
-              aria-current={active === item.key ? 'page' : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="site-menu">
+          <button className="site-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((open) => !open)}>
+            Menu <span aria-hidden="true">{menuOpen ? '−' : '+'}</span>
+          </button>
+          <nav id="primary-navigation" className={`site-nav${menuOpen ? ' is-open' : ''}`} aria-label="Primary">
+            {navigation.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className={`${item.key === 'contact' ? 'nav-cta' : ''}${active === item.key ? ' nav-active' : ''}`.trim()}
+                aria-current={active === item.key ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </header>
       <main id="main-content">{children}</main>
       <footer className="site-footer site-footer-shared wrap">
