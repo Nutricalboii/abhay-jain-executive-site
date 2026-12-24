@@ -46,21 +46,22 @@ html {
 .portfolio-shell .wrap { width: min(1120px, calc(100% - 48px)); }
 .portfolio-shell .hero-shell { background: var(--navy); padding: 0; }
 .portfolio-shell .hero {
-  width: 100%;
-  max-width: none;
+  width: min(1120px, calc(100% - 48px));
+  max-width: 1120px;
   min-height: 680px;
-  padding: 80px 0 80px max(24px, calc((100% - 1120px) / 2));
+  margin-inline: auto;
+  padding: 64px 0;
   background: var(--navy);
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 48vw);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+  gap: clamp(48px, 7vw, 88px);
 }
 .portfolio-shell .hero-name { color: var(--paper); font-size: clamp(4.5rem, 10vw, 8.4rem); font-weight: 600; letter-spacing: -.075em; line-height: .88; margin-bottom: 34px; }
 .portfolio-shell .hero-role { color: var(--amber); font-size: .82rem; letter-spacing: .04em; text-transform: none; max-width: 42ch; }
 .portfolio-shell .hero-statement { color: rgba(244,246,248,.82); max-width: 47ch; font-size: 1.08rem; }
-.portfolio-shell .hero-visual { min-height: 520px; background: transparent; border: 0; align-self: stretch; }
-.portfolio-shell .portrait-wrap { width: 100%; height: 100%; margin: 0; }
+.portfolio-shell .hero-visual { min-height: 0; background: transparent; border: 0; align-self: center; }
+.portfolio-shell .portrait-wrap { width: 100%; height: auto; margin: 0; }
 .portfolio-shell .portrait-wrap::before { display: none; }
-.portfolio-shell .portrait-img { width: 100%; height: 100%; min-height: 520px; aspect-ratio: auto; filter: none; object-fit: cover; object-position: center top; }
+.portfolio-shell .portrait-img { width: 100%; height: auto; min-height: 0; aspect-ratio: 1 / 1; filter: none; object-fit: cover; object-position: center; }
 .portfolio-shell .btn-dark { background: var(--amber); color: var(--navy); }
 .portfolio-shell .btn-dark:hover { background: var(--paper); color: var(--navy); }
 .portfolio-shell .home-text-link, .portfolio-shell .hero-actions a:not(.btn) { color: var(--paper); border-bottom: 1px solid var(--amber); padding-bottom: 3px; }
