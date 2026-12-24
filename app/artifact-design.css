@@ -52,7 +52,7 @@ html {
   margin-inline: auto;
   padding: 64px 0;
   background: var(--navy);
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
   gap: clamp(48px, 7vw, 88px);
 }
 .portfolio-shell .hero-name { color: var(--paper); font-size: clamp(4.5rem, 10vw, 8.4rem); font-weight: 600; letter-spacing: -.075em; line-height: .88; margin-bottom: 34px; }
@@ -117,7 +117,8 @@ html {
   .portfolio-shell .hero-name { font-size: clamp(3.35rem, 18vw, 5.4rem); line-height: .9; margin-bottom: 24px; }
   .portfolio-shell .hero-role { max-width: 32ch; line-height: 1.45; }
   .portfolio-shell .hero-statement { font-size: 1rem; line-height: 1.55; }
-  .portfolio-shell .hero-visual { min-height: 0; width: 100%; height: auto; }
+  .portfolio-shell .hero-visual { min-height: 0; width: 100%; height: auto; display: flex; justify-content: center; }
+  .portfolio-shell .portrait-wrap { width: min(100%, 300px); }
   .portfolio-shell .portrait-img { min-height: 0; height: auto; aspect-ratio: 4 / 5; object-position: center top; }
   .portfolio-shell .brand-ribbon-inner { min-height: 0; padding-block: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; justify-items: center; }
   .portfolio-shell .affiliation-mark { min-width: 0; width: 100%; justify-items: center; text-align: center; }
