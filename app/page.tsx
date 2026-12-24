@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SiteChrome } from './components/site-chrome';
-import { publications, workExperience, focusAreas, education, sourceCopy } from './source-data';
+import { publications, focusAreas, education, affiliations, sourceCopy } from './source-data';
 
 export const metadata: Metadata = {
   title: 'Abhay Jain — Senior Director, Power & Analog at Renesas',
@@ -42,8 +42,11 @@ export default function Home() {
 
       <section className="brand-ribbon" aria-label="Selected affiliations">
         <div className="wrap brand-ribbon-inner">
-          {['Renesas Electronics', 'McKinsey & Company', 'Mitsubishi Heavy Industries', 'Stanford University', 'IIT Kanpur'].map((name) => (
-            <span key={name}>{name}</span>
+          {affiliations.map((item) => (
+            <span className="affiliation-mark" key={item.name}>
+              <Image src={item.logo} alt={item.alt} width={104} height={48} />
+              <strong>{item.name}</strong>
+            </span>
           ))}
         </div>
       </section>
@@ -65,17 +68,39 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section home-index">
+      <section id="track-record" className="section home-index">
         <div className="wrap">
           <div className="brief-columns">
-            <section><h2>Experience</h2>
-              {workExperience.slice(0, 3).map(job => <div className="brief-entry brief-employer" key={job.company}>{job.logo && <span className="home-logo"><Image src={job.logo} alt="" width={90} height={48} /></span>}<div><h3>{job.company}</h3><p>{job.role}</p></div></div>)}
-              <Link href="/experience">Full experience</Link>
+            <section>
+              <h2>Track record</h2>
+              <div className="brief-entry">
+                <h3>Semiconductor leadership</h3>
+                <p>Leading an India-for-India Power &amp; Analog business across power management, sensing, and mixed-signal products.</p>
+              </div>
+              <div className="brief-entry">
+                <h3>Strategy and operations</h3>
+                <p>Engagement Manager at McKinsey, advising leaders across technology, energy, industrial, and consumer sectors.</p>
+              </div>
+              <div className="brief-entry">
+                <h3>Engineering and product execution</h3>
+                <p>Compressor and steam turbine engineering, sales, and marketing at Mitsubishi Heavy Industries, including two patent publications.</p>
+              </div>
+              <Link href="/experience">View experience</Link>
             </section>
-            <section><h2>Research and patents</h2>
+            <section id="work">
+              <h2>Selected work</h2>
               {[publications[1], publications[4]].map(item => <div className="brief-entry" key={item.title}><h3>{item.title}</h3><p>{item.source}</p></div>)}
-              <Link href="/work">All selected work</Link>
+              <Link href="/work">View selected work</Link>
             </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="roles" className="section home-roles">
+        <div className="wrap">
+          <div className="home-roles-grid">
+            <h2>Roles and affiliations</h2>
+            <p>Renesas Electronics · McKinsey &amp; Company · Mitsubishi Heavy Industries · Stanford University · IIT Kanpur</p>
           </div>
         </div>
       </section>
@@ -100,6 +125,16 @@ export default function Home() {
             />
             <figcaption>At IIT Kanpur: Abhay Jain with Dr. A.P.J. Abdul Kalam.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section id="contact" className="section home-contact">
+        <div className="wrap home-contact-grid">
+          <div>
+            <h2>Relevant conversation</h2>
+            <p>{sourceCopy.contactLead}</p>
+          </div>
+          <Link className="btn btn-dark" href="/contact-me">Contact</Link>
         </div>
       </section>
     </SiteChrome>

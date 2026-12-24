@@ -72,6 +72,14 @@ export const education = [
   },
 ];
 
+export const affiliations = [
+  { name: 'Renesas Electronics', logo: '/renesas-link-bl.gif.png', alt: 'Renesas Electronics logo' },
+  { name: 'McKinsey & Company', logo: '/mckinsey_logo.png', alt: 'McKinsey & Company logo' },
+  { name: 'Mitsubishi Heavy Industries', logo: '/mitsubishi_logo.png', alt: 'Mitsubishi Heavy Industries logo' },
+  { name: 'Stanford University', logo: '/stanford_logo.png', alt: 'Stanford University logo' },
+  { name: 'IIT Kanpur', logo: '/iit_logo.png', alt: 'IIT Kanpur logo' },
+];
+
 export const awards = [
   { title: 'K. C. Mahindra Scholarship for Graduate Studies', kind: 'Scholarship', year: '2017' },
   { title: 'J. N. Tata Scholarship for Graduate Studies', kind: 'Scholarship', year: '2017' },
@@ -141,7 +149,7 @@ export const focusAreas = [
 ];
 
 export const sourceCopy = {
-  homeLead: 'I lead Renesas’ India-for-India Power & Analog business, shaping products and partnerships for Indian applications. My scope spans power management, sensing, and mixed-signal products; earlier work covered consulting, energy, and industrial engineering.',
+  homeLead: 'I lead Renesas’ India-for-India Power & Analog business, with prior work in consulting, energy, and industrial engineering.',
   aboutLead: 'My experience spans management consulting, energy and sustainability, technology, and industrial manufacturing. I have worked across operations and the full product lifecycle, from engineering to marketing, sales, and inorganic growth.',
   aboutBackground: 'I grew up in the Himalayan foothills in India, lived in Japan for four years, and moved to the United States for graduate study at Stanford.',
   aboutInterests: 'Outside work, I enjoy table tennis, pool, golf, road trips, and dancing. I have also performed at multiple events.',
